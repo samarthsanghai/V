@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just One Question</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #1b2735, #090a0f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(1px 1px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 80% 40%, white, transparent),
+        radial-gradient(1px 1px at 50% 70%, white, transparent),
+        radial-gradient(1px 1px at 10% 80%, white, transparent);
+      animation: twinkle 4s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.4; }
+      to { opacity: 0.8; }
+    }
+
+    .card {
+      z-index: 2;
+      background: rgba(255,255,255,0.08);
+      padding: 35px;
+      border-radius: 16px;
+      text-align: center;
+      width: 320px;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      color: #ffb6c1;
+      font-size: 22px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 10px 22px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff5f9e;
+      color: white;
+    }
+
+    #maybe {
+      background: transparent;
+      border: 1px solid #fff;
+      color: white;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ffd1dc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars"></div>
+
+  <div class="card">
+    <h1 id="question">
+      If the universe asked gently…  
+      would you be my Valentine? 💫
+    </h1>
+
+    <button id="yes">Yes</button>
+    <button id="maybe">Let me think</button>
+
+    <div id="message">
+      I knew you’d feel it too ❤️  
+      So… it’s you & me now.
+    </div>
+  </div>
+
+  <script>
+    const question = document.getElementById("question");
+    const maybeBtn = document.getElementById("maybe");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+
+    let clicks = 0;
+
+    maybeBtn.addEventListener("click", () => {
+      clicks++;
+
+      if (clicks === 1) {
+        question.innerText = "Take your time… I’ll still be right here 🌙";
+      } else if (clicks === 2) {
+        question.innerText = "Funny how some answers already exist ⭐";
+      } else {
+        question.innerText = "Okay… I’ll stop asking. Just look at me ❤️";
+        maybeBtn.style.display = "none";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      question.innerText = "Then it’s settled 💕";
+    });
+  </script>
+
+</body>
+</html>
